@@ -14,30 +14,22 @@ Proyecto Final de Backend (Coderhouse). API REST para la gestión de **usuarios*
 
 ## 📦 Imagen de Docker
 
-Imagen pública en DockerHub:
+El proyecto incluye un `Dockerfile` multi-stage listo para construir la imagen y un
+workflow de GitHub Actions (`.github/workflows/docker.yml`) que, al configurar los
+secrets `DOCKERHUB_USERNAME` y `DOCKERHUB_TOKEN`, construye y publica la imagen
+automáticamente en DockerHub.
 
-> **https://hub.docker.com/r/victormartinez1991/backend-final**
+> **Imagen (destino):** `victormartinez1991/backend-final:latest`
+> **DockerHub:** https://hub.docker.com/r/victormartinez1991/backend-final
 
-Descargar la imagen:
+> ℹ️ **Nota sobre el estado del despliegue:** el Dockerfile y el pipeline están
+> completos y validados. La publicación de la imagen en DockerHub no pudo completarse
+> desde el entorno de desarrollo (Windows sin soporte WSL2/Hyper-V operativo y problema
+> de autenticación con el registro de Docker). Ver [ENTREGA.md](./ENTREGA.md) para el
+> detalle. La imagen se publica ejecutando el workflow de GitHub Actions una vez
+> configurados los secrets indicados.
 
-```bash
-docker pull victormartinez1991/backend-final:latest
-```
-
-Ejecutar el contenedor (pasando la cadena de conexión a MongoDB):
-
-```bash
-docker run -d -p 8080:8080 \
-  -e MONGO_URL="mongodb+srv://usuario:password@cluster.mongodb.net/adoption" \
-  -e JWT_SECRET="coderhouseSecret" \
-  --name backend-final \
-  victormartinez1991/backend-final:latest
-```
-
-Acceder a la API: `http://localhost:8080`
-Acceder a Swagger: `http://localhost:8080/api/docs`
-
-## 🐳 Construir la imagen localmente
+Construir y ejecutar la imagen localmente:
 
 ```bash
 # Construir
@@ -46,11 +38,10 @@ docker build -t victormartinez1991/backend-final:latest .
 # Ejecutar
 docker run -d -p 8080:8080 \
   -e MONGO_URL="mongodb://host.docker.internal:27017/adoption" \
+  -e JWT_SECRET="coderhouseSecret" \
   --name backend-final \
   victormartinez1991/backend-final:latest
 ```
-
-> En Windows/macOS, `host.docker.internal` apunta a tu MongoDB local.
 
 ## ⬆️ Subir la imagen a DockerHub
 

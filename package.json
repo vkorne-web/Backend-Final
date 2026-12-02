@@ -1,0 +1,42 @@
+{
+  "name": "backend-final",
+  "version": "1.0.0",
+  "description": "Proyecto Final Backend - Adopciones de mascotas (Coderhouse)",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "mocha test/**/*.test.js --timeout 20000 --exit"
+  },
+  "keywords": [
+    "node",
+    "express",
+    "mongoose",
+    "adoption",
+    "docker",
+    "swagger"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.5.1",
+    "passport": "^0.7.0",
+    "passport-jwt": "^4.0.1",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^9.0.0",
+    "chai": "^4.4.1",
+    "mocha": "^10.7.0",
+    "mongodb-memory-server": "^11.4.0",
+    "supertest": "^7.0.0"
+  }
+}

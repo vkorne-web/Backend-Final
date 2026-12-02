@@ -16,14 +16,12 @@ Proyecto Final de Backend (Coderhouse). API REST para la gestión de **usuarios*
 
 Imagen pública en DockerHub:
 
-> **https://hub.docker.com/r/TU_USUARIO/backend-final**
-
-Reemplaza `TU_USUARIO` por tu usuario real de DockerHub una vez que subas la imagen (ver instrucciones más abajo).
+> **https://hub.docker.com/r/victormartinez1991/backend-final**
 
 Descargar la imagen:
 
 ```bash
-docker pull TU_USUARIO/backend-final:latest
+docker pull victormartinez1991/backend-final:latest
 ```
 
 Ejecutar el contenedor (pasando la cadena de conexión a MongoDB):
@@ -33,7 +31,7 @@ docker run -d -p 8080:8080 \
   -e MONGO_URL="mongodb+srv://usuario:password@cluster.mongodb.net/adoption" \
   -e JWT_SECRET="coderhouseSecret" \
   --name backend-final \
-  TU_USUARIO/backend-final:latest
+  victormartinez1991/backend-final:latest
 ```
 
 Acceder a la API: `http://localhost:8080`
@@ -43,13 +41,13 @@ Acceder a Swagger: `http://localhost:8080/api/docs`
 
 ```bash
 # Construir
-docker build -t TU_USUARIO/backend-final:latest .
+docker build -t victormartinez1991/backend-final:latest .
 
 # Ejecutar
 docker run -d -p 8080:8080 \
   -e MONGO_URL="mongodb://host.docker.internal:27017/adoption" \
   --name backend-final \
-  TU_USUARIO/backend-final:latest
+  victormartinez1991/backend-final:latest
 ```
 
 > En Windows/macOS, `host.docker.internal` apunta a tu MongoDB local.
@@ -58,8 +56,8 @@ docker run -d -p 8080:8080 \
 
 ```bash
 docker login
-docker tag TU_USUARIO/backend-final:latest TU_USUARIO/backend-final:latest
-docker push TU_USUARIO/backend-final:latest
+docker tag victormartinez1991/backend-final:latest victormartinez1991/backend-final:latest
+docker push victormartinez1991/backend-final:latest
 ```
 
 ## 💻 Ejecución local (sin Docker)
@@ -184,4 +182,4 @@ env.example
 
 ## 👤 Autor
 
-Proyecto Final - Backend Coderhouse.
+**Victor Martinez** — Proyecto Final - Backend Coderhouse.
